@@ -1,0 +1,9 @@
+pyyaml
+python-dotenv
+pypdf
+sentence-transformers
+chromadb
+fastapi
+uvicorn
+openai        # only used when llm.enabled = true (OpenAI-compatible client: Ollama, Mistral, OpenAI...)
+pytest

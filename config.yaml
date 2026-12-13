@@ -1,0 +1,27 @@
+# Central configuration: change behaviour here, not in the code.
+
+data_dir: data                 # folder with your .txt / .md / .pdf files
+
+chunking:
+  chunk_size: 500              # characters per chunk
+  overlap: 50                  # characters shared between consecutive chunks
+
+embeddings:
+  # Multilingual model -> works well for French documents. Downloaded on first run (~470 MB).
+  model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+vectordb:
+  path: vector_store           # ChromaDB persists here (local folder)
+  collection: docs
+
+retrieval:
+  top_k: 3                     # how many chunks to return
+
+llm:
+  enabled: false               # false = retrieval-only mode (no LLM, just show the excerpts)
+  # Any OpenAI-compatible endpoint works:
+  #   Ollama (local):  http://localhost:11434/v1
+  #   Mistral:         https://api.mistral.ai/v1
+  #   OpenAI:          https://api.openai.com/v1
+  base_url: http://localhost:11434/v1
+  model: mistral
